@@ -113,7 +113,7 @@ export function generateHazkara(
       case 'prayer': {
         const key = step.by === 'gender' ? input.gender : input.tradition;
         const label = `${step.id} (${key})`;
-        const p = prayers.find((x) => x.id.startsWith(`${step.id}-`) && (step.by === 'gender' ? x.gender : x.tradition) === key);
+        const p = prayers.filter((x) => x.status !== 'candidate').find((x) => x.id.startsWith(`${step.id}-`) && (step.by === 'gender' ? x.gender : x.tradition) === key);
         if (!p) { skipped.push({ step: label, reason: 'prayer not defined' }); break; }
         if (p.status !== 'verified' || !p.paragraphs?.length) { skipped.push({ step: label, reason: 'text not verified' }); break; }
         sections.push({

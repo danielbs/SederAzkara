@@ -8,9 +8,10 @@ interface Props {
   fontSize: number;
   onFontSize: (n: number) => void;
   onBack: () => void;
+  onSources: () => void;
 }
 
-export default function PrayerReader({ doc, fontSize, onFontSize, onBack }: Props) {
+export default function PrayerReader({ doc, fontSize, onFontSize, onBack, onSources }: Props) {
   const [wakeOn, setWakeOn] = useState(false);
   const lock = useRef<WakeLockSentinel | null>(null);
   const supported = typeof navigator !== 'undefined' && 'wakeLock' in navigator;
@@ -84,6 +85,7 @@ export default function PrayerReader({ doc, fontSize, onFontSize, onBack }: Prop
       ))}
 
       <button type="button" className="primary" onClick={onBack}>חזרה למסך הראשי</button>
+      <button type="button" className="linklike" onClick={onSources}>מקורות ורישיונות</button>
     </div>
   );
 }

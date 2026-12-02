@@ -3,3 +3,8 @@ dist
 dev-dist
 *.local
 .DS_Store
+CLAUDE.md
+CODEX_HANDOFF.md
+test-results
+playwright-report
+screenshots/

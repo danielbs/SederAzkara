@@ -78,15 +78,16 @@ describe('generateHazkara', () => {
     expect(unverified.notice).toBe(S.note);
     expect(unverified.traditionLabel).toBe('עדות המזרח');
   });
-  it('shows Ashkenaz: El Maleh (by gender) then Kaddish with minyan note', () => {
+  it('shows Ashkenaz: Kaddish with minyan note, then El Maleh (by gender)', () => {
     const doc = generateHazkara({ ...base, parentName: 'דן' }, D, A, P);
     const tail = doc.sections.slice(-2);
-    expect(tail.map((s) => s.id)).toEqual(['prayer-el-maleh-male', 'prayer-kaddish-ashkenaz']);
-    const el = tail[0]!;
-    const k = tail[1]!;
+    expect(tail.map((s) => s.id)).toEqual(['prayer-kaddish-ashkenaz', 'prayer-el-maleh-male']);
+    const k = tail[0]!;
+    const el = tail[1]!;
     expect(el.kind === 'prayer' && stripMarks(el.paragraphs[0]!)).toContain('את נשמת משה בן דן שהלך לעולמו');
     expect(el.kind === 'prayer' && el.paragraphs[0]).not.toContain('{{name}}');
     expect(k.kind === 'prayer' && k.instruction).toContain('מניין');
+    expect(el.kind === 'prayer' && el.instruction).toContain('ללא מניין');
     expect(doc.skipped).toEqual([]);
   });
   it('uses the separate female template, never the male one', () => {
@@ -95,14 +96,28 @@ describe('generateHazkara', () => {
     expect(el?.kind === 'prayer' && stripMarks(el.paragraphs[0]!)).toContain('נשמת שרה בת לאה שהלכה לעולמה');
     expect(doc.sections.some((s) => s.id === 'prayer-el-maleh-male')).toBe(false);
   });
-  it('shows Edot HaMizrach hashkava by gender and skips the missing Kaddish', () => {
+  it('shows Edot HaMizrach: Hashkava (by gender) then its own Kaddish, never the Ashkenaz one', () => {
     const m = generateHazkara({ ...base, tradition: 'sephardi', parentName: 'דן' }, D, S, P);
-    const h = m.sections.find((s) => s.id === 'prayer-hashkava-male');
+    const ids = m.sections.map((x) => x.id);
+    expect(ids.slice(-2)).toEqual(['prayer-hashkava-male', 'prayer-kaddish-edot-hamizrach']);
+    expect(ids).not.toContain('prayer-kaddish-ashkenaz');
+    const h = m.sections.find((x) => x.id === 'prayer-hashkava-male');
     expect(h?.kind === 'prayer' && stripMarks(h.paragraphs[0]!)).toContain('של משה בן דן, רוח ה');
-    expect(m.skipped).toEqual([{ step: 'kaddish (sephardi)', reason: 'text not verified' }]);
+    const k = m.sections.find((x) => x.id === 'prayer-kaddish-edot-hamizrach');
+    expect(k?.kind === 'prayer' && k.instruction).toContain('מניין');
+    expect(k?.kind === 'prayer' && stripMarks(k.paragraphs.join(' '))).toContain('ויצמח פורקנה ויקרב משיחה');
+    expect(m.skipped).toEqual([]);
     const f = generateHazkara({ ...base, tradition: 'sephardi', gender: 'female', name: 'רחל' }, D, S, P);
-    expect(f.sections.some((s) => s.id === 'prayer-hashkava-female')).toBe(true);
-    expect(f.sections.some((s) => s.id === 'prayer-hashkava-male')).toBe(false);
+    expect(f.sections.some((x) => x.id === 'prayer-hashkava-female')).toBe(true);
+    expect(f.sections.some((x) => x.id === 'prayer-hashkava-male')).toBe(false);
+  });
+  it('defaults the parent: father for Ashkenaz, mother for Edot HaMizrach', () => {
+    expect(A.defaultParent).toBe('father');
+    expect(S.defaultParent).toBe('mother');
+  });
+  it('does not include surname or parent letters by default', () => {
+    const doc = generateHazkara({ ...base, familyName: 'כהן', parentName: 'דן' }, D, S, P);
+    expect(letterOf(doc, 'name')).toEqual(['מ', 'ש', 'ה']);
   });
   it('does not render a prayer whose text is not verified', () => {
     const cfg: TraditionConfig = { ...A, steps: [{ type: 'prayer', id: 'kaddish', by: 'tradition' }] };
@@ -166,5 +181,41 @@ describe('names containing בן / בת (never removed or interpreted)', () => {
   it('requires a value when inclusion is chosen, and no preview when invalid', () => {
     expect(validateInput({ ...base, includeFamilyInLetters: true })[0]?.field).toBe('familyName');
     expect(nameLetters({ ...base, name: '' })).toBeNull();
+  });
+});
+
+describe('empty parent name: no dangling בן/בת', () => {
+  const NAMED = ['el-maleh', 'hashkava'];
+  it('prayers contain the name alone, never a connector, for both genders and traditions', () => {
+    for (const gender of ['male', 'female'] as const) {
+      for (const [tradition, cfg] of [['ashkenaz', A], ['sephardi', S]] as const) {
+        const doc = generateHazkara({ ...base, name: 'יעקב', gender, tradition, parentName: '' }, D, cfg, P);
+        expect(doc.displayName).toBe('יעקב');
+        const named = doc.sections.filter((x) => x.kind === 'prayer' && NAMED.some((n) => x.id.includes(n)));
+        expect(named.length).toBe(1);
+        for (const sec of named) {
+          if (sec.kind !== 'prayer') continue;
+          const t = stripMarks(sec.paragraphs.join('\n'));
+          expect(t).toContain('יעקב');
+          expect(t).not.toMatch(/\{\{|\}\}/);
+          // the name is never followed or preceded by בן/בת
+          expect(t).not.toMatch(/יעקב (בן|בת)\b/);
+          expect(t).not.toMatch(/\b(בן|בת) (\{|יעקב)/);
+        }
+      }
+    }
+  });
+  it('and with a parent the connector matches the gender', () => {
+    const m = generateHazkara({ ...base, name: 'יעקב', parentName: 'דן' }, D, A, P);
+    const f = generateHazkara({ ...base, name: 'מרים', gender: 'female', parentName: 'רחל' }, D, A, P);
+    const el = (d: typeof m) => d.sections.find((x) => x.id.startsWith('prayer-el-maleh'));
+    expect(el(m)?.kind === 'prayer' && stripMarks(el(m)!.kind === 'prayer' ? (el(m) as { paragraphs: string[] }).paragraphs[0]! : '')).toContain('נשמת יעקב בן דן');
+    expect(el(f)?.kind === 'prayer' && stripMarks((el(f) as { paragraphs: string[] }).paragraphs[0]!)).toContain('נשמת מרים בת רחל');
+  });
+  it('candidate prayers are never rendered', () => {
+    const candidate = { id: 'hashkava-male-wikisource', title: 'השכבה', status: 'candidate' as const, gender: 'male' as const, paragraphs: ['TEST {{name}}'] };
+    const doc = generateHazkara({ ...base, tradition: 'sephardi' }, D, S, [candidate, ...P]);
+    expect(doc.sections.some((x) => x.id.includes('wikisource'))).toBe(false);
+    expect(doc.sections.some((x) => x.id === 'prayer-hashkava-male')).toBe(true);
   });
 });

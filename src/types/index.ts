@@ -36,10 +36,13 @@ export interface TraditionConfig {
   /** false until the reading order was checked against a reliable source. */
   verified: boolean;
   note: string;
+  /** Which parent's name the form pre-selects; the user can override. */
+  defaultParent: Relation;
   steps: ConfigStep[];
 }
 
-export type PrayerStatus = 'verified' | 'missing';
+/** verified = shown in the reading; candidate = imported for comparison only; missing = no usable text. */
+export type PrayerStatus = 'verified' | 'candidate' | 'missing';
 
 /**
  * One prayer text file. `paragraphs` may contain the token {{name}}, which is
@@ -56,9 +59,11 @@ export interface PrayerDef {
   condition?: string;
   /** Reader notes shown above the prayer. */
   notes?: string[];
-  /** Why the prayer is missing (status "missing" only). */
+  /** Why the prayer is missing or only a candidate. */
   reason?: string;
+  /** Provenance of a source text, verbatim from the importing script. */
   source?: Record<string, unknown>;
+  sourceNote?: string;
   paragraphs?: string[];
   /** Longer variant kept in the data but not shown until a human decides when it applies. */
   optionalExtended?: { condition: string; paragraphs: string[] };

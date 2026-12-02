@@ -2,7 +2,7 @@
   "id": "ashkenaz",
   "label": "אשכנז",
   "verified": false,
-  "note": "סדר הקריאה הוא רשימת מועמדים בלבד ועדיין לא אומת מול מקור מוסמך לנוסח אשכנז.",
+  "note": "סדר הקריאה והתפילות הוא הצעה מבוססת מקורות שמסר בעל הפרויקט, וטרם אושר על ידו.",
   "steps": [
     {
       "type": "psalm",
@@ -40,13 +40,14 @@
     },
     {
       "type": "prayer",
-      "id": "el-maleh",
-      "by": "gender"
+      "id": "kaddish",
+      "by": "tradition"
     },
     {
       "type": "prayer",
-      "id": "kaddish",
-      "by": "tradition"
+      "id": "el-maleh",
+      "by": "gender"
     }
-  ]
+  ],
+  "defaultParent": "father"
 }

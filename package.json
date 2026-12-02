@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:e2e": "playwright test",
+    "review:doc": "UPDATE_REVIEW=1 vitest run tests/review-doc.test.ts",
     "fetch:tehillim": "node scripts/fetch-tehillim.mjs"
   },
   "dependencies": {
@@ -17,6 +19,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.54",
+    "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",

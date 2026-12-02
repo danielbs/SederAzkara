@@ -1,8 +1,8 @@
-// Imports supplementary prayer texts from Sefaria into src/data/prayers/*.json.
+// Imports Kaddish (Ashkenaz) and Hashkava (Edot HaMizrach) from Sefaria into src/data/prayers/*.json.
 // Hebrew wording is copied verbatim; only HTML markup is converted by fixed rules:
 //   <em><small>role/season label</small></em>  -> plain label text (seasonal notes in parentheses)
 //   <b>, <small>, <big>, <br>                  -> removed / newline
-//   name placeholders like (פב"פ), (שם הנפטר בן שם אביו) -> {{name}}
+//   name placeholder (פב"פ) -> {{name}}
 // Licenses are asserted so the script fails if Sefaria's metadata changes.
 import { writeFile, mkdir } from 'node:fs/promises';
 
@@ -37,6 +37,8 @@ function clean(html) {
 }
 const NAME = /\((?:פב"פ|שם הנפטר[ת]? ב[ןנת] שם אבי[הו])\)/g;
 const withName = (s) => s.replace(NAME, '{{name}}');
+// Owner-supplied finding (yeshiva.org.il / chabad.org.il could not be fetched; see SOURCES.md).
+const NO_MINYAN = 'אפשר לאומרו גם ללא מניין.';
 const retrieved = new Date().toISOString().slice(0, 10);
 const write = (file, obj) => writeFile(`src/data/prayers/${file}`, JSON.stringify(obj, null, 2) + '\n', 'utf8');
 
@@ -56,21 +58,7 @@ await mkdir('src/data/prayers', { recursive: true });
     paragraphs: s.lines.map(clean),
   });
 }
-// 2. El Maleh Rachamim, male/female (Sefaria "Yizkor 9-12")
-{
-  // Sefaria titles this version "Public Domain" but its license field is "unknown". The text was
-  // copied from he.wikipedia.org (site-wide CC BY-SA 4.0), so it is treated as CC BY-SA 4.0 until a human confirms.
-  const s = await sefaria('Yizkor.9-12', 'unknown');
-  const src = {
-    ref: 'Yizkor 9-12', versionTitle: s.versionTitle.trim(), license: 'CC BY-SA 4.0 (presumed; Sefaria license field: unknown)',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', versionSource: s.versionSource, retrieved,
-    attribution: 'Hebrew Wikipedia contributors, "יזכור", via Sefaria',
-  };
-  const [, male, , female] = s.lines;
-  if (!male.includes('שם הנפטר בן') || !female.includes('שם הנפטרת בת')) throw new Error('unexpected Yizkor layout');
-  await write('el-maleh-male.json', { id: 'el-maleh-male', title: 'אל מלא רחמים', status: 'verified', gender: 'male', source: src, paragraphs: [withName(clean(male))] });
-  await write('el-maleh-female.json', { id: 'el-maleh-female', title: 'אל מלא רחמים', status: 'verified', gender: 'female', source: src, paragraphs: [withName(clean(female))] });
-}
+// 2. (El Maleh moved to scripts/import-wikisource-prayers.mjs: cemetery edition, CC BY-SA 4.0 with an explicit license.)
 // 3. Hashkava, male/female (Sefaria Edot HaMizrach, Mourning; CC0)
 {
   const s = await sefaria('Siddur Edot HaMizrach, Fast Days and Mourning, Mourning', 'CC0');
@@ -78,7 +66,7 @@ await mkdir('src/data/prayers', { recursive: true });
   const L = (n) => s.lines[n - 1];
   if (!L(20).includes('השכבה לאיש') || !L(25).includes('השכבה לאשה')) throw new Error('unexpected Mourning layout');
   const mk = (gender, shortLine, longHeading, extra, longLine, shortSourceLines, longSourceLines) => ({
-    id: `hashkava-${gender}`, title: 'השכבה', status: 'verified', gender, source: { ...src, lines: { short: shortSourceLines, extended: longSourceLines } },
+    id: `hashkava-${gender}`, title: 'השכבה', status: 'verified', gender, condition: NO_MINYAN, source: { ...src, lines: { short: shortSourceLines, extended: longSourceLines } },
     paragraphs: [withName(clean(L(shortLine)))],
     // Not shown in the reading screen until a human decides when it applies.
     optionalExtended: {

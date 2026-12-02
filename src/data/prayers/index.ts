@@ -10,3 +10,4 @@ import hashkavaFemale from './hashkava-female.json';
 export const PRAYERS = [
   kaddishAshkenaz, kaddishEdot, elMalehMale, elMalehFemale, hashkavaMale, hashkavaFemale,
 ] as unknown as PrayerDef[];
+// NOTE: hashkava-{male,female}-wikisource.json (status "candidate") are review-only and are not bundled.

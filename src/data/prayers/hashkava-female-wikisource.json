@@ -1,0 +1,24 @@
+{
+  "id": "hashkava-female-wikisource",
+  "title": "השכבה",
+  "status": "candidate",
+  "gender": "female",
+  "reason": "Imported for comparison with the Sefaria (CC0) Hashkava; not shown in the reading until a human chooses a version.",
+  "source": {
+    "site": "Hebrew Wikisource",
+    "page": "השכבה",
+    "permanentUrl": "https://he.wikisource.org/w/index.php?title=%D7%94%D7%A9%D7%9B%D7%91%D7%94&oldid=3020102",
+    "historyUrl": "https://he.wikisource.org/w/index.php?title=%D7%94%D7%A9%D7%9B%D7%91%D7%94&action=history",
+    "revision": 3020102,
+    "revisionTimestamp": "2026-06-15T15:14:05Z",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Hebrew Wikisource contributors, \"השכבה\", revision 3020102",
+    "changes": "HTML converted to plain text; the grey placeholder \"שם בן/בת שם האם\" replaced by the token {{name}}. Wording unchanged, including apparent irregularities (see RELIGIOUS_REVIEW.md).",
+    "retrieved": "2026-12-02"
+  },
+  "paragraphs": [
+    "י אֵשֶׁת חַיִל מִי יִמְצָא וְרָחֹק מִפְּנִינִים מִכְרָהּ. (משלי לא, י)\nל שֶׁקֶר הַחֵן וְהֶבֶל הַיֹּפִי אִשָּׁה יִרְאַת יְהֹוָה הִיא תִתְהַלָּל.",
+    "לא תְּנוּ לָהּ מִפְּרִי יָדֶיהָ וִיהַלְלוּהָ בַשְּׁעָרִים מַעֲשֶׂיהָ. (משלי לא, ל-לא)\nהַמְּרַחֵם עַל־כׇּל־בְּרִיּוֹתָיו, הוּא יָחוּס וְיַחְמוֹל וִירַחֵם עַל נֶֽפֶשׁ רֽוּחַ וּנְשָׁמָה שֶׁל {{name}} רֽוּחַ ה׳ תְּנִיחֶֽנָּה בְּגַן עֵֽדֶן הִ֣יא וְכׇל־בְּנֵי יִשְׂרָאֵל הַשּׁוֹכְבִים עִמּוֹ בִּכְלַל הָרַחֲמִים וְהַסְּלִיחוֹת, וְכֵן יְהִי רָצוֹן וְנֹאמַר אָמֵן."
+  ]
+}

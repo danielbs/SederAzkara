@@ -3,16 +3,24 @@
   "title": "אל מלא רחמים",
   "status": "verified",
   "gender": "female",
+  "condition": "אפשר לאומרו גם ללא מניין. ללא מניין אין אומרים \"וְנֹאמַר אָמֵן\".",
+  "notes": [
+    "נוסח לקריאה בבית העלמין (לפי מקור הנוסח)."
+  ],
   "source": {
-    "ref": "Yizkor 9-12",
-    "versionTitle": "Public Domain",
-    "license": "CC BY-SA 4.0 (presumed; Sefaria license field: unknown)",
+    "site": "Hebrew Wikisource",
+    "page": "תפילות ומזמורים לבית קברות",
+    "permanentUrl": "https://he.wikisource.org/w/index.php?title=%D7%AA%D7%A4%D7%99%D7%9C%D7%95%D7%AA_%D7%95%D7%9E%D7%96%D7%9E%D7%95%D7%A8%D7%99%D7%9D_%D7%9C%D7%91%D7%99%D7%AA_%D7%A7%D7%91%D7%A8%D7%95%D7%AA&oldid=3089053",
+    "historyUrl": "https://he.wikisource.org/w/index.php?title=%D7%AA%D7%A4%D7%99%D7%9C%D7%95%D7%AA_%D7%95%D7%9E%D7%96%D7%9E%D7%95%D7%A8%D7%99%D7%9D_%D7%9C%D7%91%D7%99%D7%AA_%D7%A7%D7%91%D7%A8%D7%95%D7%AA&action=history",
+    "revision": 3089053,
+    "revisionTimestamp": "2026-10-15T21:32:34Z",
+    "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "versionSource": "http://he.wikipedia.org/wiki/%D7%99%D7%96%D7%9B%D7%95%D7%A8",
-    "retrieved": "2026-12-02",
-    "attribution": "Hebrew Wikipedia contributors, \"יזכור\", via Sefaria"
+    "attribution": "Hebrew Wikisource contributors, \"תפילות ומזמורים לבית קברות\", revision 3089053",
+    "changes": "HTML converted to plain text; the grey placeholder \"שם בן/בת שם האב\" replaced by the token {{name}} (the name is filled in by the app). Wording unchanged.",
+    "retrieved": "2026-12-02"
   },
   "paragraphs": [
-    "אֵל מָלֵא רַחֲמִים, שׁוֹכֵן בַּמְּרוֹמִים, הַמְצֵא מְנוּחָה נְכוֹנָה עַל כַּנְפֵי הַשְּׁכִינָה, בְּמַעֲלַת קְדוֹשִׁים וּטְהוֹרִים כְּזֹהַר הָרָקִיעַ מַזְהִירִים, אֶת נִשְׁמַת {{name}} שֶׁהָלְכָה לְעוֹלָמָהּ, בַּעֲבוּר שֶׁבְּלִי נֶדֶר אֶתֵּן צְדָקָה בְּעַד הַזְכַּרַת נִשְׁמָתָהּ, בְּגַן עֵדֶן תְּהֵא מְנוּחָתָהּ, לָכֵן בַּעַל הָרַחֲמִים יַסְתִּירֶהָ בְּסֵתֶר כְּנָפָיו לְעוֹלָמִים, וְיִצְרוֹר בִּצְרוֹר הַחַיִּים אֶת נִשְׁמָתָהּ, יי הוּא נַחֲלָתָהּ, וְתָנוּחַ בְּשָׁלוֹם עַל מִשְׁכָּבָהּ. וְנֹאמַר אָמֵן."
+    "אֵל מָלֵא רַחֲמִים, שׁוֹכֵן בַּמְּרוֹמִים,\nהַמְצֵא מְנוּחָה נְכוֹנָה, עַל כַּנְפֵי הַשְּׁכִינָה,\nבְּמַעֲלוֹת קְדוֹשִׁים וּטְהוֹרִים, כְּזֽוֹהַר הָרָקִֽיעַ מַזְהִירִים,\nאֶת נִשְׁמַת {{name}} שֶׁהָלְכָה לְעוֹלָמָהּ, בַּעֲבוּר שֶׁנָדְבוּ צְדָקָה בְּעַד הַזְכָּרַת נִשְׁמָתָהּ,\nבְּגַן עֵֽדֶן תְּהֵא מְנוּחָתָהּ\nלָכֵן בַּֽעַל הָרַחֲמִים יַסְתִּירֶֽהָ (נ״א: יַסְתִּירָהּ) בְּסֵֽתֶר כְּנָפָיו לְעוֹלָמִים,\nוְיִצְרֹר בִּצְרוֹר הַחַיִּים אֶת נִשְׁמָתָהּ.\nיְיָ הוּא נַחֲלָתָהּ,\nוְתָנֽוּחַ בְּשָׁלוֹם עַל מִשְׁכָּבָהּ,\nוְנֹאמַר אָמֵן."
   ]
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { MemorialInput } from '../types';
+import { TRADITIONS } from '../data/minhagim';
 import { nameLetters, validateInput } from '../utils/generateHazkara';
 
 interface Props {
@@ -13,9 +14,20 @@ export default function NameForm({ initialTradition, onSubmit }: Props) {
   const [includeFamily, setIncludeFamily] = useState(false);
   const [gender, setGender] = useState<MemorialInput['gender']>('male');
   const [parentName, setParentName] = useState('');
-  const [relation, setRelation] = useState<MemorialInput['relation']>('father');
+  const [relation, setRelation] = useState<MemorialInput['relation']>(TRADITIONS[initialTradition].defaultParent);
+  const [relationTouched, setRelationTouched] = useState(false);
   const [includeParent, setIncludeParent] = useState(false);
   const [tradition, setTradition] = useState(initialTradition);
+
+  // The tradition pre-selects whose name is entered, until the user chooses explicitly.
+  function chooseTradition(t: MemorialInput['tradition']) {
+    setTradition(t);
+    if (!relationTouched) setRelation(TRADITIONS[t].defaultParent);
+  }
+  function chooseRelation(r: MemorialInput['relation']) {
+    setRelationTouched(true);
+    setRelation(r);
+  }
   const [errors, setErrors] = useState<{ field: string; message: string }[]>([]);
 
   const err = (f: string) => errors.find((e) => e.field === f)?.message;
@@ -75,9 +87,9 @@ export default function NameForm({ initialTradition, onSubmit }: Props) {
       <fieldset>
         <legend>קרבה</legend>
         <label className="inline"><input type="radio" name="relation" checked={relation === 'father'}
-          onChange={() => setRelation('father')} /> שם האב</label>
+          onChange={() => chooseRelation('father')} /> שם האב</label>
         <label className="inline"><input type="radio" name="relation" checked={relation === 'mother'}
-          onChange={() => setRelation('mother')} /> שם האם</label>
+          onChange={() => chooseRelation('mother')} /> שם האם</label>
       </fieldset>
 
       <label className="inline">
@@ -94,9 +106,9 @@ export default function NameForm({ initialTradition, onSubmit }: Props) {
       <fieldset>
         <legend>נוסח</legend>
         <label className="inline"><input type="radio" name="tradition" checked={tradition === 'ashkenaz'}
-          onChange={() => setTradition('ashkenaz')} /> אשכנז</label>
+          onChange={() => chooseTradition('ashkenaz')} /> אשכנז</label>
         <label className="inline"><input type="radio" name="tradition" checked={tradition === 'sephardi'}
-          onChange={() => setTradition('sephardi')} /> עדות המזרח</label>
+          onChange={() => chooseTradition('sephardi')} /> עדות המזרח</label>
       </fieldset>
 
       <button type="submit" className="primary">הצגת סדר האזכרה</button>

@@ -1,8 +1,36 @@
 {
   "id": "kaddish-edot-hamizrach",
   "title": "קדיש יתום",
-  "status": "missing",
+  "status": "verified",
   "tradition": "sephardi",
   "condition": "נאמר רק בנוכחות מניין (עשרה מבוגרים).",
-  "reason": "No standalone Kaddish Yatom for Nusach Edot HaMizrach was found under a verified license. Sefaria's CC0 Siddur Edot HaMizrach only contains Kaddish Titkabal (a different Kaddish) and no Mourner's Kaddish. Hebrew Wikisource has an Edot HaMizrach variant but under CC BY-SA and as composite templates. Not assembled from other Kaddishes. See SOURCES.md."
+  "notes": [
+    "הקהל עונה אמן ומצטרף לאמירת המשפט הבא עד \"דאמירן בעלמא\":",
+    "התשובות \"(ועונים: אמן)\" והנוסח לעשרת ימי תשובה בסוגריים מופיעים במקור.",
+    "קדיש יתום נקרא גם \"קדיש יהא שלמא\"."
+  ],
+  "source": {
+    "site": "Hebrew Wikisource",
+    "page": "קדיש יתום",
+    "section": "נוסח עדות המזרח (standalone section)",
+    "permanentUrl": "https://he.wikisource.org/w/index.php?title=%D7%A7%D7%93%D7%99%D7%A9_%D7%99%D7%AA%D7%95%D7%9D&oldid=3000471",
+    "historyUrl": "https://he.wikisource.org/w/index.php?title=%D7%A7%D7%93%D7%99%D7%A9_%D7%99%D7%AA%D7%95%D7%9D&action=history",
+    "revision": 3000471,
+    "revisionTimestamp": "2026-03-24T21:04:48Z",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Hebrew Wikisource contributors, \"קדיש יתום\", revision 3000471",
+    "changes": "HTML converted to plain text paragraphs; one instruction line moved to notes. Wording unchanged.",
+    "retrieved": "2026-12-02"
+  },
+  "paragraphs": [
+    "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא. (ועונים: אמן)",
+    "בְּעָלְמָא דִי בְרָא כִרְעוּתֵהּ, וְיַמְלִיךְ מַלְכוּתֵהּ וְיַצְמַח פּוּרְקָנֵהּ וִיקָרֵב מְשִׁיחֵהּ. (ועונים: אמן)",
+    "בְּחַיֵיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵי דְּכׇל בֵּית יִשְׂרָאֵל, בַּעֲגַלָא וּבִזְמַן קָרִיב וְאִמְרוּ אָמֵן:",
+    "יְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָא.",
+    "יִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל, שְׁמֵהּ דְּקוּדְשָׁא בְּרִיךְ הוּא (ועונים: אמן)",
+    "לְעֵֽילָא מִן כׇּל בִּרְכָתָא שִׁירָתָא, תִּשְׁבְּחָתָא וְנֶחָמָתָא, דַאֲמִירָן בְּעָלְמָא. וְאִמְרוּ אָמֵן: (ועונים: אמן)",
+    "יְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָא חַיִּים וְשָׂבָע וִישוּעָה וְנֶחָמָה וְשֵׁיזָבָא וּרְפוּאָה וּסְלִיחָה וְכַפָּרָה וְרֶוַח וְהַצָּלָה, לָנוּ וּלְכָל יִשְׂרָאֵל וְאִמְרוּ אָמֵן: (ועונים: אמן)",
+    "עוֹשֶׂה שָׁלוֹם (בעשרת ימי תשובה: הַשָּׁלוֹם) בִּמְרוֹמָיו הוּא בְרַחֲמָיו יַעֲשֶׂה שָׁלוֹם עָלֵינוּ וְעַל כָּל־עַמּוֹ יִשְׂרָאֵל, וְאִמְרוּ אָמֵן: (ועונים: אמן)"
+  ]
 }
