@@ -80,6 +80,8 @@ export function generateHazkara(
   const connector = input.gender === 'male' ? 'בן' : 'בת';
   const full = [name.display, family?.ok ? family.display : ''].filter(Boolean).join(' ');
   const displayName = parent && parent.ok ? `${full} ${connector} ${parent.display}` : full;
+  // Prayers name the deceased as given name(s) + בן/בת + parent; the family name is not added.
+  const prayerName = parent && parent.ok ? `${name.display} ${connector} ${parent.display}` : name.display;
   const letters = nameLetters(input) ?? [];
 
   const psalm119 = data.chapters.find((c) => c.chapter === 119)?.verses ?? [];
@@ -109,12 +111,16 @@ export function generateHazkara(
         letterSections(NESHAMA_LETTERS, 'neshama', 'קריאת קטעי תהילים קי״ט לפי אותיות המילה נשמה: נ ש מ ה');
         break;
       case 'prayer': {
-        const p = prayers.find((x) => x.id === step.id);
-        if (!p) { skipped.push({ step: step.id, reason: 'prayer not defined' }); break; }
-        if (p.status !== 'verified' || !p.text) { skipped.push({ step: step.id, reason: 'text not verified' }); break; }
-        const paragraphs = p.text[input.gender] ?? p.text.common;
-        if (!paragraphs?.length) { skipped.push({ step: step.id, reason: 'no text for variant' }); break; }
-        sections.push({ id: `prayer-${p.id}`, kind: 'prayer', heading: p.title, paragraphs, instruction: p.condition });
+        const key = step.by === 'gender' ? input.gender : input.tradition;
+        const label = `${step.id} (${key})`;
+        const p = prayers.find((x) => x.id.startsWith(`${step.id}-`) && (step.by === 'gender' ? x.gender : x.tradition) === key);
+        if (!p) { skipped.push({ step: label, reason: 'prayer not defined' }); break; }
+        if (p.status !== 'verified' || !p.paragraphs?.length) { skipped.push({ step: label, reason: 'text not verified' }); break; }
+        sections.push({
+          id: `prayer-${p.id}`, kind: 'prayer', heading: p.title,
+          paragraphs: p.paragraphs.map((t) => t.replaceAll('{{name}}', prayerName)),
+          instruction: p.condition, ...(p.notes ? { notes: p.notes } : {}),
+        });
         break;
       }
     }

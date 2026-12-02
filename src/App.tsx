@@ -4,8 +4,8 @@ import NameForm from './components/NameForm';
 import PrayerReader from './components/PrayerReader';
 import ashkenaz from './data/minhagim/ashkenaz.json';
 import sephardi from './data/minhagim/sephardi.json';
-import prayers from './data/prayers/index.json';
-import type { HazkaraDocument, MemorialInput, PrayerDef, TehillimData, TraditionConfig } from './types';
+import { PRAYERS } from './data/prayers';
+import type { HazkaraDocument, MemorialInput, TehillimData, TraditionConfig } from './types';
 import { generateHazkara } from './utils/generateHazkara';
 import { loadFontSize, loadTradition, saveFontSize, saveTradition } from './utils/prefs';
 
@@ -27,7 +27,7 @@ export default function App() {
       // Loaded on demand so the form appears quickly; precached for offline use.
       const data = (await import('./data/tehillim.json')).default as TehillimData;
       saveTradition(input.tradition);
-      setDoc(generateHazkara(input, data, configs[input.tradition]!, prayers as PrayerDef[]));
+      setDoc(generateHazkara(input, data, configs[input.tradition]!, PRAYERS));
       setLoadError('');
       window.scrollTo(0, 0);
     } catch {

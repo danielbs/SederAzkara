@@ -2,15 +2,16 @@ import { describe, expect, it } from 'vitest';
 import data from '../src/data/tehillim.json';
 import ashkenaz from '../src/data/minhagim/ashkenaz.json';
 import sephardi from '../src/data/minhagim/sephardi.json';
-import prayers from '../src/data/prayers/index.json';
-import type { MemorialInput, PrayerDef, TehillimData, TraditionConfig } from '../src/types';
+import { PRAYERS } from '../src/data/prayers';
+import type { MemorialInput, TehillimData, TraditionConfig } from '../src/types';
 import { resolveKetivQere } from '../src/utils/qere';
+import { stripMarks } from '../src/utils/hebrew';
 import { InputError, generateHazkara, nameLetters, validateInput } from '../src/utils/generateHazkara';
 
 const D = data as TehillimData;
 const A = ashkenaz as TraditionConfig;
 const S = sephardi as TraditionConfig;
-const P = prayers as PrayerDef[];
+const P = PRAYERS;
 
 const base: MemorialInput = {
   name: 'משה', familyName: '', includeFamilyInLetters: false, gender: 'male', parentName: '', relation: 'father',
@@ -77,28 +78,45 @@ describe('generateHazkara', () => {
     expect(unverified.notice).toBe(S.note);
     expect(unverified.traditionLabel).toBe('עדות המזרח');
   });
-  it('skips unverified prayers instead of inventing text', () => {
-    const doc = generateHazkara(base, D, A, P);
-    expect(doc.sections.some((s) => s.kind === 'prayer')).toBe(false);
-    expect(doc.skipped.map((s) => s.step)).toEqual(['kaddish', 'el-male-rachamim', 'hashkava']);
+  it('shows Ashkenaz: El Maleh (by gender) then Kaddish with minyan note', () => {
+    const doc = generateHazkara({ ...base, parentName: 'דן' }, D, A, P);
+    const tail = doc.sections.slice(-2);
+    expect(tail.map((s) => s.id)).toEqual(['prayer-el-maleh-male', 'prayer-kaddish-ashkenaz']);
+    const el = tail[0]!;
+    const k = tail[1]!;
+    expect(el.kind === 'prayer' && stripMarks(el.paragraphs[0]!)).toContain('את נשמת משה בן דן שהלך לעולמו');
+    expect(el.kind === 'prayer' && el.paragraphs[0]).not.toContain('{{name}}');
+    expect(k.kind === 'prayer' && k.instruction).toContain('מניין');
+    expect(doc.skipped).toEqual([]);
   });
-  it('includes verified prayers with variant and condition', () => {
-    const prayer: PrayerDef = {
-      id: 'kaddish', title: 'קדיש', status: 'verified', condition: 'נאמר רק בנוכחות מניין.',
-      text: { male: ['TEST-M'], female: ['TEST-F'] },
-    };
-    const cfg: TraditionConfig = { ...A, steps: [{ type: 'prayer', id: 'kaddish' }] };
-    const m = generateHazkara(base, D, cfg, [prayer]).sections[0];
-    const f = generateHazkara({ ...base, gender: 'female' }, D, cfg, [prayer]).sections[0];
-    expect(m).toMatchObject({ kind: 'prayer', paragraphs: ['TEST-M'], instruction: 'נאמר רק בנוכחות מניין.' });
-    expect(f).toMatchObject({ paragraphs: ['TEST-F'] });
+  it('uses the separate female template, never the male one', () => {
+    const doc = generateHazkara({ ...base, name: 'שרה', gender: 'female', parentName: 'לאה' }, D, A, P);
+    const el = doc.sections.find((s) => s.id === 'prayer-el-maleh-female');
+    expect(el?.kind === 'prayer' && stripMarks(el.paragraphs[0]!)).toContain('נשמת שרה בת לאה שהלכה לעולמה');
+    expect(doc.sections.some((s) => s.id === 'prayer-el-maleh-male')).toBe(false);
+  });
+  it('shows Edot HaMizrach hashkava by gender and skips the missing Kaddish', () => {
+    const m = generateHazkara({ ...base, tradition: 'sephardi', parentName: 'דן' }, D, S, P);
+    const h = m.sections.find((s) => s.id === 'prayer-hashkava-male');
+    expect(h?.kind === 'prayer' && stripMarks(h.paragraphs[0]!)).toContain('של משה בן דן, רוח ה');
+    expect(m.skipped).toEqual([{ step: 'kaddish (sephardi)', reason: 'text not verified' }]);
+    const f = generateHazkara({ ...base, tradition: 'sephardi', gender: 'female', name: 'רחל' }, D, S, P);
+    expect(f.sections.some((s) => s.id === 'prayer-hashkava-female')).toBe(true);
+    expect(f.sections.some((s) => s.id === 'prayer-hashkava-male')).toBe(false);
+  });
+  it('does not render a prayer whose text is not verified', () => {
+    const cfg: TraditionConfig = { ...A, steps: [{ type: 'prayer', id: 'kaddish', by: 'tradition' }] };
+    const unverified = P.map((p) => (p.id === 'kaddish-ashkenaz' ? { ...p, status: 'missing' as const } : p));
+    const doc = generateHazkara(base, D, cfg, unverified);
+    expect(doc.sections).toEqual([]);
+    expect(doc.skipped[0]?.reason).toBe('text not verified');
   });
   it('fails loudly on missing or incomplete text data', () => {
     const noPsalm = { ...D, chapters: D.chapters.filter((c) => c.chapter !== 91) };
     expect(() => generateHazkara(base, noPsalm, A, P)).toThrow(/91/);
     const short = { ...D, chapters: D.chapters.map((c) => (c.chapter === 119 ? { ...c, verses: c.verses.slice(0, 50) } : c)) };
     expect(() => generateHazkara(base, short, A, P)).toThrow();
-    const missingPrayerDef = generateHazkara(base, D, { ...A, steps: [{ type: 'prayer', id: 'nope' }] }, []);
+    const missingPrayerDef = generateHazkara(base, D, { ...A, steps: [{ type: 'prayer', id: 'nope', by: 'gender' }] }, []);
     expect(missingPrayerDef.skipped[0]?.reason).toBe('prayer not defined');
   });
 });

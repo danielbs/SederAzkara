@@ -72,8 +72,9 @@ export default function PrayerReader({ doc, fontSize, onFontSize, onBack }: Prop
         <section key={s.id} id={s.id}>
           <h2>{s.heading}</h2>
           {s.instruction && <p className="instruction">{s.instruction}</p>}
+          {s.kind === 'prayer' && s.notes?.map((n, i) => <p key={i} className="instruction">{n}</p>)}
           {s.kind === 'prayer'
-            ? s.paragraphs.map((p, i) => <p key={i}>{p}</p>)
+            ? s.paragraphs.map((p, i) => <p key={i} className="prayer" lang="he">{p}</p>)
             : <p className="verses" lang="he">
                 {s.verses.map((v) => (
                   <span key={v.n}><b className="vn">{hebrewNumeral(v.n)}</b> {v.text} </span>

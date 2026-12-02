@@ -28,7 +28,7 @@ export type ConfigStep =
   | { type: 'psalm'; chapter: number }
   | { type: 'psalm119-name' }
   | { type: 'psalm119-neshama' }
-  | { type: 'prayer'; id: string };
+  | { type: 'prayer'; id: string; by: 'tradition' | 'gender' };
 
 export interface TraditionConfig {
   id: TraditionId;
@@ -41,20 +41,35 @@ export interface TraditionConfig {
 
 export type PrayerStatus = 'verified' | 'missing';
 
+/**
+ * One prayer text file. `paragraphs` may contain the token {{name}}, which is
+ * replaced by the deceased's name (given name + בן/בת + parent) at that exact spot.
+ * Male and female prayers are separate files; one is never derived from the other.
+ */
 export interface PrayerDef {
   id: string;
   title: string;
   status: PrayerStatus;
+  tradition?: TraditionId;
+  gender?: Gender;
   /** Instruction shown above the prayer, e.g. the minyan requirement. */
   condition?: string;
-  /** Text paragraphs; only present once verified. */
-  text?: { male?: string[]; female?: string[]; common?: string[] };
+  /** Reader notes shown above the prayer. */
+  notes?: string[];
+  /** Why the prayer is missing (status "missing" only). */
+  reason?: string;
+  source?: Record<string, unknown>;
+  paragraphs?: string[];
+  /** Longer variant kept in the data but not shown until a human decides when it applies. */
+  optionalExtended?: { condition: string; paragraphs: string[] };
 }
+
+/** Config step: `by` picks the variant file (by tradition or by gender). */
 
 export type Section =
   | { id: string; kind: 'psalm'; heading: string; verses: Verse[]; instruction?: string }
   | { id: string; kind: 'letter'; heading: string; letter: string; verses: Verse[]; instruction?: string }
-  | { id: string; kind: 'prayer'; heading: string; paragraphs: string[]; instruction?: string };
+  | { id: string; kind: 'prayer'; heading: string; paragraphs: string[]; instruction?: string; notes?: string[] };
 
 export interface HazkaraDocument {
   title: string;

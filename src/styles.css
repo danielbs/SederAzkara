@@ -44,3 +44,4 @@ button.primary { background: var(--accent); color: #fff; font-weight: 600; margi
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .preview { border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.75rem; }
 .letters { font-family: var(--hebrew); font-size: 1.4rem; letter-spacing: 0.15em; }
+.prayer { font-family: var(--hebrew); white-space: pre-line; margin: 0.5rem 0; }
