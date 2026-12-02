@@ -49,6 +49,7 @@ export default function App() {
           <p className="subtitle">לעילוי נשמת יקירינו</p>
           <NameForm initialTradition={loadTradition()} onSubmit={handleSubmit} />
           {loadError && <p className="error" role="alert">{loadError}</p>}
+          <p className="beta">גרסת ניסיון – סדר התפילות והנוסחים עדיין בתהליך בדיקה. קיימים הבדלים בין מנהגי הקהילות.</p>
           <p className="privacy">השמות נשארים במכשיר שלך בלבד ואינם נשלחים או נשמרים.</p>
           <button type="button" className="linklike" onClick={() => setShowSources(true)}>מקורות ורישיונות</button>
         </div>

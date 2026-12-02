@@ -346,3 +346,7 @@ test.describe('simplified input screen', () => {
     await shot(page, '11-home-advanced-open');
   });
 });
+
+test('beta notice is shown on the home screen', async ({ page }) => {
+  await expect(page.getByText('גרסת ניסיון – סדר התפילות והנוסחים עדיין בתהליך בדיקה. קיימים הבדלים בין מנהגי הקהילות.')).toBeVisible();
+});
