@@ -1,0 +1,19 @@
+[
+  {
+    "id": "kaddish",
+    "title": "קדיש יתום",
+    "status": "missing",
+    "condition": "נאמר רק בנוכחות מניין (עשרה מבוגרים)."
+  },
+  {
+    "id": "el-male-rachamim",
+    "title": "אל מלא רחמים",
+    "status": "missing",
+    "condition": "יש לבדוק את המנהג המקומי לגבי זמן אמירתו."
+  },
+  {
+    "id": "hashkava",
+    "title": "השכבה",
+    "status": "missing"
+  }
+]

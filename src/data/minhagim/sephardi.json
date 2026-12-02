@@ -1,0 +1,20 @@
+{
+  "id": "sephardi",
+  "label": "עדות המזרח",
+  "verified": false,
+  "note": "סדר הקריאה הוא רשימת מועמדים בלבד ועדיין לא אומת מול מקור מוסמך לנוסח עדות המזרח.",
+  "steps": [
+    { "type": "psalm", "chapter": 33 },
+    { "type": "psalm", "chapter": 16 },
+    { "type": "psalm", "chapter": 17 },
+    { "type": "psalm", "chapter": 72 },
+    { "type": "psalm", "chapter": 91 },
+    { "type": "psalm", "chapter": 104 },
+    { "type": "psalm", "chapter": 130 },
+    { "type": "psalm119-name" },
+    { "type": "psalm119-neshama" },
+    { "type": "prayer", "id": "kaddish" },
+    { "type": "prayer", "id": "el-male-rachamim" },
+    { "type": "prayer", "id": "hashkava" }
+  ]
+}
