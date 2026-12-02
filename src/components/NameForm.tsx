@@ -20,14 +20,17 @@ export default function NameForm({ initialTradition, onSubmit }: Props) {
   const [tradition, setTradition] = useState(initialTradition);
 
   // The tradition pre-selects whose name is entered, until the user chooses explicitly.
+  // A parent name that was already typed is never silently reinterpreted (father <-> mother).
   function chooseTradition(t: MemorialInput['tradition']) {
     setTradition(t);
-    if (!relationTouched) setRelation(TRADITIONS[t].defaultParent);
+    if (parentName.trim() !== '') setRelationTouched(true);
+    else if (!relationTouched) setRelation(TRADITIONS[t].defaultParent);
   }
   function chooseRelation(r: MemorialInput['relation']) {
     setRelationTouched(true);
     setRelation(r);
   }
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [errors, setErrors] = useState<{ field: string; message: string }[]>([]);
 
   const err = (f: string) => errors.find((e) => e.field === f)?.message;
@@ -38,78 +41,89 @@ export default function NameForm({ initialTradition, onSubmit }: Props) {
   };
   const preview = nameLetters(current);
 
+  const advancedChanged =
+    familyName.trim() !== '' || includeFamily || includeParent || relation !== TRADITIONS[tradition].defaultParent;
+  const advancedErr = !!err('familyName');
+  const parentLabel = relation === 'father' ? 'שם האב' : 'שם האם';
+  const showPreview = name.trim() !== '' && preview !== null && preview.length > 0;
+
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const input: MemorialInput = {
-      name, familyName, includeFamilyInLetters: includeFamily, gender, parentName, relation, includeParentInLetters: includeParent, tradition,
-    };
-    const found = validateInput(input);
+    const found = validateInput(current);
     setErrors(found);
-    if (found.length === 0) onSubmit(input);
+    if (found.some((f) => f.field === 'familyName')) setAdvancedOpen(true);
+    if (found.length === 0) onSubmit(current);
   }
 
   return (
     <form onSubmit={submit} noValidate className="form">
+      <fieldset className="segmented">
+        <legend>נוסח</legend>
+        <label><input type="radio" name="tradition" checked={tradition === 'ashkenaz'}
+          onChange={() => chooseTradition('ashkenaz')} /><span>אשכנז</span></label>
+        <label><input type="radio" name="tradition" checked={tradition === 'sephardi'}
+          onChange={() => chooseTradition('sephardi')} /><span>עדות המזרח</span></label>
+      </fieldset>
+
       <label>
-        שם פרטי של הנפטר/ת
+        שם הנפטר/ת
         <input value={name} onChange={(e) => setName(e.target.value)} lang="he" dir="rtl"
-          autoComplete="off" aria-invalid={!!err('name')} aria-describedby="name-help name-err" />
+          autoComplete="off" aria-invalid={!!err('name')} aria-describedby="name-err" />
       </label>
-      <p id="name-help" className="help">אפשר להזין כמה שמות פרטיים, מופרדים ברווח.</p>
       {err('name') && <p id="name-err" className="error" role="alert">{err('name')}</p>}
 
-      <label>
-        שם משפחה (אופציונלי)
-        <input value={familyName} onChange={(e) => setFamilyName(e.target.value)} lang="he" dir="rtl"
-          autoComplete="off" aria-invalid={!!err('familyName')} />
-      </label>
-      {err('familyName') && <p className="error" role="alert">{err('familyName')}</p>}
-      <label className="inline">
-        <input type="checkbox" checked={includeFamily} onChange={(e) => setIncludeFamily(e.target.checked)} />
-        לכלול את שם המשפחה באותיות תהילים קי״ט
-      </label>
-
-      <fieldset>
+      <fieldset className="segmented">
         <legend>מין</legend>
-        <label className="inline"><input type="radio" name="gender" checked={gender === 'male'}
-          onChange={() => setGender('male')} /> נפטר</label>
-        <label className="inline"><input type="radio" name="gender" checked={gender === 'female'}
-          onChange={() => setGender('female')} /> נפטרת</label>
+        <label><input type="radio" name="gender" checked={gender === 'male'}
+          onChange={() => setGender('male')} /><span>נפטר</span></label>
+        <label><input type="radio" name="gender" checked={gender === 'female'}
+          onChange={() => setGender('female')} /><span>נפטרת</span></label>
       </fieldset>
 
       <label>
-        שם ההורה (אופציונלי)
+        {parentLabel} (לא חובה)
         <input value={parentName} onChange={(e) => setParentName(e.target.value)} lang="he" dir="rtl"
-          autoComplete="off" aria-invalid={!!err('parentName')} />
+          autoComplete="off" aria-invalid={!!err('parentName')} aria-describedby="parent-err" />
       </label>
-      {err('parentName') && <p className="error" role="alert">{err('parentName')}</p>}
+      {err('parentName') && <p id="parent-err" className="error" role="alert">{err('parentName')}</p>}
 
-      <fieldset>
-        <legend>קרבה</legend>
-        <label className="inline"><input type="radio" name="relation" checked={relation === 'father'}
-          onChange={() => chooseRelation('father')} /> שם האב</label>
-        <label className="inline"><input type="radio" name="relation" checked={relation === 'mother'}
-          onChange={() => chooseRelation('mother')} /> שם האם</label>
-      </fieldset>
+      <details className="advanced" open={advancedOpen || advancedErr}
+        onToggle={(e) => setAdvancedOpen((e.currentTarget as HTMLDetailsElement).open)}>
+        <summary>
+          אפשרויות נוספות
+          {advancedChanged && <span className="badge"> · שונו</span>}
+        </summary>
+        <label>
+          שם משפחה (לא חובה)
+          <input value={familyName} onChange={(e) => setFamilyName(e.target.value)} lang="he" dir="rtl"
+            autoComplete="off" aria-invalid={!!err('familyName')} aria-describedby="family-err" />
+        </label>
+        {err('familyName') && <p id="family-err" className="error" role="alert">{err('familyName')}</p>}
 
-      <label className="inline">
-        <input type="checkbox" checked={includeParent} onChange={(e) => setIncludeParent(e.target.checked)} />
-        לכלול את שם ההורה באותיות תהילים קי״ט
-      </label>
+        <fieldset className="segmented">
+          <legend>שם ההורה שהוזן</legend>
+          <label><input type="radio" name="relation" checked={relation === 'father'}
+            onChange={() => chooseRelation('father')} /><span>שם האב</span></label>
+          <label><input type="radio" name="relation" checked={relation === 'mother'}
+            onChange={() => chooseRelation('mother')} /><span>שם האם</span></label>
+        </fieldset>
 
-      <div className="preview" aria-live="polite">
-        <strong>האותיות לקריאה בתהילים קי״ט:</strong>{' '}
-        {preview ? <span className="letters">{preview.join(' ')}</span> : <span>יש להזין שם תקין.</span>}
-        <p className="help">המילה בן/בת בין השם להורה נוספת אוטומטית ואינה נכללת באותיות. אותיות סופיות נקראות כרגילות (ם=מ, ן=נ וכו׳).</p>
-      </div>
+        <label className="inline">
+          <input type="checkbox" checked={includeFamily} onChange={(e) => setIncludeFamily(e.target.checked)} />
+          לכלול את שם המשפחה באותיות תהילים קי״ט
+        </label>
+        <label className="inline">
+          <input type="checkbox" checked={includeParent} onChange={(e) => setIncludeParent(e.target.checked)} />
+          לכלול את שם ההורה באותיות תהילים קי״ט
+        </label>
+      </details>
 
-      <fieldset>
-        <legend>נוסח</legend>
-        <label className="inline"><input type="radio" name="tradition" checked={tradition === 'ashkenaz'}
-          onChange={() => chooseTradition('ashkenaz')} /> אשכנז</label>
-        <label className="inline"><input type="radio" name="tradition" checked={tradition === 'sephardi'}
-          onChange={() => chooseTradition('sephardi')} /> עדות המזרח</label>
-      </fieldset>
+      {showPreview && (
+        <div className="preview" aria-live="polite">
+          <strong>אותיות תהילים קי״ט:</strong> <span className="letters">{preview!.join(' ')}</span>
+          <p className="help">בן/בת בין השם להורה נוסף אוטומטית ואינו נכלל באותיות.</p>
+        </div>
+      )}
 
       <button type="submit" className="primary">הצגת סדר האזכרה</button>
     </form>
